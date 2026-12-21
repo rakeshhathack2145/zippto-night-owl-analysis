@@ -10,7 +10,7 @@ CREATE VIEW rider AS SELECT * FROM read_csv_auto('data/raw/cost_rider_by_hour.cs
 CREATE VIEW deliv AS SELECT * FROM o WHERE status='DELIVERED' AND NOT is_refund_row;          -- delivered, cleaned
 CREATE VIEW deliv_sl AS SELECT * FROM deliv WHERE created_ist >= TIMESTAMP '2026-09-28';       -- since launch
 CREATE VIEW refunds AS SELECT parent_order_id AS order_id, -gmv AS refunded_gmv FROM o WHERE is_refund_row;  -- linked to the ORIGINAL order
-CREATE VIEW nights AS SELECT DATE_DIFF('day', DATE '2026-09-28', MAX("date"))+1 AS n FROM o;    -- nights since launch (57)
+CREATE VIEW nights AS SELECT DATE_DIFF('day', DATE '2026-09-28', MAX("date"))+1 AS n FROM deliv;   -- nights since launch (56): last real ORDER is 22 Nov; refund rows are stamped +6h so they must not extend the window
 ```
 
 ## Q1. Delivered orders after cleaning (all 16 weeks)
@@ -71,7 +71,7 @@ WITH base AS (SELECT d.is_night, COUNT(*) AS n,
     SUM(0.22*(d.gmv-d.discount)+d.delivery_fee) AS net_rev, SUM(r.rider_cost_per_order) AS rider, 7.0*COUNT(*) AS pack,
     SUM(0.22*COALESCE(f.refunded_gmv,0)) AS refund_loss
   FROM deliv_sl d JOIN rider r ON r.hour=d.hour LEFT JOIN refunds f USING(order_id) GROUP BY 1),
- store AS (SELECT (SELECT COUNT(*) FROM stores WHERE night_enabled)*(SELECT n FROM nights)*2300.0 AS cost)   -- every store-night, incl. nights with no orders
+ store AS (SELECT (SELECT COUNT(*) FROM stores WHERE night_enabled)*(SELECT n FROM nights)*2300.0 AS cost)   -- every store-night since launch (16 stores x 56 nights x 2300)
 SELECT CASE WHEN is_night THEN 'night' ELSE 'day' END AS period, n AS orders,
   ROUND((net_rev-rider-pack-CASE WHEN is_night THEN cost ELSE 0 END)/n,2) AS margin_per_order,
   ROUND((net_rev-refund_loss-rider-pack-CASE WHEN is_night THEN cost ELSE 0 END)/n,2) AS margin_per_order_net_of_refunds
@@ -80,7 +80,7 @@ FROM base, store ORDER BY 1 DESC
 
 | period   |   orders |   margin_per_order |   margin_per_order_net_of_refunds |
 |:---------|---------:|-------------------:|----------------------------------:|
-| night    |    29343 |             -22.78 |                            -25.62 |
+| night    |    29343 |             -21.52 |                            -24.36 |
 | day      |   144383 |              97.17 |                             94.88 |
 
 ## Q7. City with most negative margin per night order
@@ -93,10 +93,10 @@ SELECT c.city, c.n AS night_orders, ROUND((pre-cost)/n,2) AS margin_per_night_or
 
 | city      |   night_orders |   margin_per_night_order |
 |:----------|---------------:|-------------------------:|
-| Hyderabad |           5061 |                   -53.96 |
-| Gurugram  |           5239 |                   -52.41 |
-| Mumbai    |           8973 |                   -10.43 |
-| Bengaluru |          10070 |                    -2.68 |
+| Hyderabad |           5061 |                   -52.14 |
+| Gurugram  |           5239 |                   -50.65 |
+| Mumbai    |           8973 |                    -9.41 |
+| Bengaluru |          10070 |                    -1.77 |
 
 ## Q8. Night repeat rate
 ```sql

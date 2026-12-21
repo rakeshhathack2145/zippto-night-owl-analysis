@@ -1,13 +1,13 @@
 q,question,answer
-1,Delivered orders after cleaning (all 16 weeks),"delivered_orders | 316981"
-2,Net GMV by city since launch (ranked),"rank,city,net_gmv,gross_gmv,refunds | 1,Bengaluru,32123772.0,32768929.0,645157.0 | 2,Mumbai,29164027.0,29750190.0,586163.0 | 3,Gurugram,17017373.0,17351667.0,334294.0 | 4,Hyderabad,16815853.0,17133020.0,317167.0"
-3,Night share of orders since launch,"night_share_pct,night_orders,all_orders | 16.89,29343.0,173726"
-4,AOV (GMV) night vs day,"period,aov_gmv | night,475.08 | day,575.3"
-5,On-time % night vs day,"period,on_time_pct | night,80.31 | day,66.58"
-6,Contribution margin per order night vs day,"period,orders,margin_per_order,margin_per_order_net_of_refunds | night,29343,-22.78,-25.62 | day,144383,97.17,94.88"
-7,City with most negative margin per night order,"city,night_orders,margin_per_night_order | Hyderabad,5061,-53.96 | Gurugram,5239,-52.41 | Mumbai,8973,-10.43 | Bengaluru,10070,-2.68"
-8,Night repeat rate,"night_repeat_rate_pct,night_customers,repeaters | 85.72,8968,7687.0"
-9,Refund rate night vs day,"period,refund_rate_pct | night,2.72 | day,1.81"
-10,Duplicate order rows removed,"duplicate_rows_removed | 3702"
-11,Raw rows stamped in UTC,"utc_rows | 102224"
-12,"Night orders per assigned user, free vs control","experiment_group,users,night_orders,night_orders_per_user,lift_pct_vs_control | control,20902,13589.0,0.6501,0.0 | free_delivery,21098,15754.0,0.7467,14.85"
+1,Delivered orders after cleaning (all 16 weeks),delivered_orders | 316981
+2,Net GMV by city since launch (ranked),"rank,city,net_gmv,gross_gmv,refunds | 1,Bengaluru,32123772.0,32768929.0,645157.0 | 2,Mumbai,29164027.0,29750190.0,586163.0 | 3,Gurugram,17017373.0,17351667.0,334294.0 | 4,Hyderabad,16815853.0,17133020.0,317167.0"
+3,Night share of orders since launch,"night_share_pct,night_orders,all_orders | 16.89,29343.0,173726"
+4,AOV (GMV) night vs day,"period,aov_gmv | night,475.08 | day,575.3"
+5,On-time % night vs day,"period,on_time_pct | night,80.31 | day,66.58"
+6,Contribution margin per order night vs day,"period,orders,margin_per_order,margin_per_order_net_of_refunds | night,29343,-21.52,-24.36 | day,144383,97.17,94.88"
+7,City with most negative margin per night order,"city,night_orders,margin_per_night_order | Hyderabad,5061,-52.14 | Gurugram,5239,-50.65 | Mumbai,8973,-9.41 | Bengaluru,10070,-1.77"
+8,Night repeat rate,"night_repeat_rate_pct,night_customers,repeaters | 85.72,8968,7687.0"
+9,Refund rate night vs day,"period,refund_rate_pct | night,2.72 | day,1.81"
+10,Duplicate order rows removed,duplicate_rows_removed | 3702
+11,Raw rows stamped in UTC,utc_rows | 102224
+12,"Night orders per assigned user, free vs control","experiment_group,users,night_orders,night_orders_per_user,lift_pct_vs_control | control,20902,13589.0,0.6501,0.0 | free_delivery,21098,15754.0,0.7467,14.85"

@@ -5,3 +5,5 @@ scipy
 statsmodels
 streamlit
 plotly
+pyarrow
+tabulate

@@ -1,0 +1,6 @@
+check,value,test
+SRM: users free/control,21098/20902,"z=0.96, p=0.339"
+City balance,,chi2 p=0.492
+Signup date balance,,p=0.009
+Pre-launch orders per user,3.408 vs 3.414,p=0.826
+Pre-launch AOV,575.7 vs 578.5,p=0.134

@@ -42,7 +42,7 @@ UPDATE order_margin SET contribution_margin =
 -- Reconciliation: store-nights with zero delivered orders have cost nobody absorbs
 CREATE OR REPLACE TABLE night_cost_reconciliation AS
 WITH nights AS (SELECT (SELECT COUNT(DISTINCT night_date) FROM store_night) AS n_nights_with_orders,
-                       DATE_DIFF('day', DATE '2026-09-28', DATE '2026-11-23')+1 AS n_nights_since_launch,
+                       (SELECT DATE_DIFF('day', DATE '2026-09-28', MAX("date"))+1 FROM order_margin) AS n_nights_since_launch,
                        (SELECT COUNT(*) FROM read_csv_auto('data/raw/stores.csv') WHERE night_enabled) AS n_stores)
 SELECT n_stores, n_nights_since_launch, n_stores*n_nights_since_launch*2300.0 AS total_night_store_cost,
        (SELECT SUM(night_store_cost) FROM order_margin) AS allocated_to_orders,
