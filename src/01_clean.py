@@ -21,16 +21,16 @@ raw=o.city.copy(); o['city']=o.city.str.strip().str.lower().map(cmap)
 assert o.city.notna().all()
 L('City spelling variants (9 spellings for 4 cities)',int((raw!=o.city).sum()),'Mapped to 4 canonical cities',len(o),len(o))
 
-# 3 Test orders
-t=o.is_test.astype(str).eq('True')|o.customer_id.eq('C_TEST_QA')
-b=len(o); o=o[~t]; L('Test/QA orders (C_TEST_QA, gmv=1, T-prefixed ids)',int(t.sum()),'Dropped',b,len(o))
-
-# 4 Duplicates: same order logged by both app and legacy_pos (and some exact repeats)
+# 3 Duplicates (done BEFORE dropping tests so the count equals raw rows minus distinct order_id): same order logged by both app and legacy_pos (and some exact repeats)
 b=len(o); dupe_ids=o.order_id.duplicated(keep=False)
 n_ids=o.order_id[o.order_id.duplicated()].nunique()
 o['_pri']=o.source_system.eq('app').astype(int)   # prefer app copy (native IST, no conversion)
 o=o.sort_values(['order_id','_pri'],ascending=[True,False]).drop_duplicates('order_id',keep='first').drop(columns='_pri')
 L('Duplicate order_id (cross-system double logging + exact repeats)',b-len(o),'Kept one row per order_id (app copy preferred). After tz fix the duplicate timestamps agree',b,len(o))
+
+# 4 Test orders
+t=o.is_test.astype(str).eq('True')|o.customer_id.eq('C_TEST_QA')
+b=len(o); o=o[~t]; L('Test/QA orders (C_TEST_QA, gmv=1, T-prefixed ids)',int(t.sum()),'Dropped',b,len(o))
 
 # 5 Refunds as negative rows
 ref=o.status.eq('REFUNDED')

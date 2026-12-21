@@ -1,8 +1,8 @@
 issue,rows_affected,fix,rows_before,rows_after
 "Mixed timezones: legacy_pos is UTC (Z suffix), app is IST",102224,UTC +5:30 -> IST for legacy_pos; single created_ist column,340249,340249
 City spelling variants (9 spellings for 4 cities),102359,Mapped to 4 canonical cities,340249,340249
-"Test/QA orders (C_TEST_QA, gmv=1, T-prefixed ids)",917,Dropped,340249,339332
-Duplicate order_id (cross-system double logging + exact repeats),3685,Kept one row per order_id (app copy preferred). After tz fix the duplicate timestamps agree,339332,335647
+Duplicate order_id (cross-system double logging + exact repeats),3702,Kept one row per order_id (app copy preferred). After tz fix the duplicate timestamps agree,340249,336547
+"Test/QA orders (C_TEST_QA, gmv=1, T-prefixed ids)",900,Dropped,336547,335647
 Refunds stored as separate negative-GMV rows (id suffix -R),10005,"Kept as refund rows linked via parent_order_id; excluded from order counts, netted in revenue",335647,335647
 Cancelled orders carry gmv but no delivery,8661,Excluded from revenue/margin and on-time; kept for cancel rate,335647,335647
 delivered_minutes null (cancelled + refund rows),18666,Left null; on-time computed on DELIVERED only,335647,335647
