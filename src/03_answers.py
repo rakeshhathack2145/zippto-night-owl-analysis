@@ -1,6 +1,6 @@
 """M3: the 12 business questions. Every answer is produced by the SQL shown in docs/answer_table.md.
 Definitions: night = 00:00-04:00 IST; since launch = created_ist >= 2026-09-28; delivered, cleaned, non-refund orders."""
-import duckdb, pandas as pd, textwrap
+import duckdb, pandas as pd, textwrap, json
 con=duckdb.connect()
 SETUP="""
 CREATE VIEW o AS SELECT * FROM read_csv_auto('data/clean/orders_clean.csv');
@@ -46,10 +46,11 @@ SELECT experiment_group, users, night_orders, ROUND(per_user,4) AS night_orders_
   ROUND(100.0*(per_user/(SELECT per_user FROM g WHERE experiment_group='control')-1),2) AS lift_pct_vs_control FROM g ORDER BY 1"""
 TXT={1:'Delivered orders after cleaning (all 16 weeks)',2:'Net GMV by city since launch (ranked)',3:'Night share of orders since launch',4:'AOV (GMV) night vs day',5:'On-time % night vs day',
  6:'Contribution margin per order night vs day',7:'City with most negative margin per night order',8:'Night repeat rate',9:'Refund rate night vs day',10:'Duplicate order rows removed',11:'Raw rows stamped in UTC',12:'Night orders per assigned user, free vs control'}
-rows=[];md=['# Answer table: the 12 business questions\n','Definitions: night = 00:00-04:00 IST; since launch = on/after 28 Sep 2026 IST; cleaned, delivered, non-refund orders; refunds linked to the original order.\n',
+J={};rows=[];md=['# Answer table: the 12 business questions\n','Definitions: night = 00:00-04:00 IST; since launch = on/after 28 Sep 2026 IST; cleaned, delivered, non-refund orders; refunds linked to the original order.\n',
  '## Setup (views used by every query)\n```sql'+SETUP+'```\n']
 for k,q in Q.items():
     df=con.execute(q).df(); print(f'\nQ{k}. {TXT[k]}\n',df.to_string(index=False))
+    J[k]=json.loads(df.to_json(orient='records'))
     rows.append(dict(q=k,question=TXT[k],answer=df.to_csv(index=False).strip().replace('\n',' | ')))
     md.append(f'## Q{k}. {TXT[k]}\n```sql\n{textwrap.dedent(q).strip()}\n```\n\n'+df.to_markdown(index=False)+'\n')
-pd.DataFrame(rows).to_csv('outputs/m3_answers.csv',index=False); open('docs/answer_table.md','w').write('\n'.join(md))
+json.dump(J,open('outputs/m3_answers.json','w'),indent=1); pd.DataFrame(rows).to_csv('outputs/m3_answers.csv',index=False); open('docs/answer_table.md','w').write('\n'.join(md))

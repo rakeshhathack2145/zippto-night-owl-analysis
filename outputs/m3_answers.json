@@ -1,0 +1,143 @@
+{
+ "1": [
+  {
+   "delivered_orders": 316981
+  }
+ ],
+ "2": [
+  {
+   "rank": 1,
+   "city": "Bengaluru",
+   "net_gmv": 32123772.0,
+   "gross_gmv": 32768929.0,
+   "refunds": 645157.0
+  },
+  {
+   "rank": 2,
+   "city": "Mumbai",
+   "net_gmv": 29164027.0,
+   "gross_gmv": 29750190.0,
+   "refunds": 586163.0
+  },
+  {
+   "rank": 3,
+   "city": "Gurugram",
+   "net_gmv": 17017373.0,
+   "gross_gmv": 17351667.0,
+   "refunds": 334294.0
+  },
+  {
+   "rank": 4,
+   "city": "Hyderabad",
+   "net_gmv": 16815853.0,
+   "gross_gmv": 17133020.0,
+   "refunds": 317167.0
+  }
+ ],
+ "3": [
+  {
+   "night_share_pct": 16.89,
+   "night_orders": 29343.0,
+   "all_orders": 173726
+  }
+ ],
+ "4": [
+  {
+   "period": "night",
+   "aov_gmv": 475.08
+  },
+  {
+   "period": "day",
+   "aov_gmv": 575.3
+  }
+ ],
+ "5": [
+  {
+   "period": "night",
+   "on_time_pct": 80.31
+  },
+  {
+   "period": "day",
+   "on_time_pct": 66.58
+  }
+ ],
+ "6": [
+  {
+   "period": "night",
+   "orders": 29343,
+   "margin_per_order": -21.52,
+   "margin_per_order_net_of_refunds": -24.36
+  },
+  {
+   "period": "day",
+   "orders": 144383,
+   "margin_per_order": 97.17,
+   "margin_per_order_net_of_refunds": 94.88
+  }
+ ],
+ "7": [
+  {
+   "city": "Hyderabad",
+   "night_orders": 5061,
+   "margin_per_night_order": -52.14
+  },
+  {
+   "city": "Gurugram",
+   "night_orders": 5239,
+   "margin_per_night_order": -50.65
+  },
+  {
+   "city": "Mumbai",
+   "night_orders": 8973,
+   "margin_per_night_order": -9.41
+  },
+  {
+   "city": "Bengaluru",
+   "night_orders": 10070,
+   "margin_per_night_order": -1.77
+  }
+ ],
+ "8": [
+  {
+   "night_repeat_rate_pct": 85.72,
+   "night_customers": 8968,
+   "repeaters": 7687.0
+  }
+ ],
+ "9": [
+  {
+   "period": "night",
+   "refund_rate_pct": 2.72
+  },
+  {
+   "period": "day",
+   "refund_rate_pct": 1.81
+  }
+ ],
+ "10": [
+  {
+   "duplicate_rows_removed": 3702
+  }
+ ],
+ "11": [
+  {
+   "utc_rows": 102224
+  }
+ ],
+ "12": [
+  {
+   "experiment_group": "control",
+   "users": 20902,
+   "night_orders": 13589.0,
+   "night_orders_per_user": 0.6501,
+   "lift_pct_vs_control": 0.0
+  },
+  {
+   "experiment_group": "free_delivery",
+   "users": 21098,
+   "night_orders": 15754.0,
+   "night_orders_per_user": 0.7467,
+   "lift_pct_vs_control": 14.85
+  }
+ ]
+}

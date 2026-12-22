@@ -7,7 +7,9 @@ START,END=pd.Timestamp('2026-09-28'),pd.Timestamp('2026-11-22')
 exp=pd.read_csv('data/raw/experiment_assignment.csv'); cust=pd.read_csv('data/raw/customers.csv',parse_dates=['signup_date'])
 u=exp.merge(cust,on='customer_id'); u['free']=(u.experiment_group=='free_delivery').astype(int)
 om=pd.read_csv('data/clean/order_margin.csv',parse_dates=['date'])      # delivered, non-refund, one row per order
-om['gm_ex_store']=om.contribution_margin+om.night_store_cost             # margin before the shared fixed night-store cost
+om['gm_ex_store']=om.net_revenue_before_refund-om.rider_cost-om.packaging_cost   # cost-sheet margin BEFORE the shared fixed night-store cost
+om['cm_cost_sheet']=om.gm_ex_store-om.night_store_cost                           # cost-sheet contribution margin (same definition as Q6 and the dashboard)
+om['gm_ex_store_refund']=om.gm_ex_store+om.refund_revenue_loss                   # sensitivity: also give back 22% of refunded GMV
 res=[]
 # ---------- 1. randomisation checks ----------
 n1,n0=u.free.sum(),(1-u.free).sum(); z=(n1-(n1+n0)/2)/sqrt((n1+n0)/4)
@@ -22,7 +24,7 @@ pd.DataFrame(res,columns=['check','value','test']).to_csv('outputs/m4_randomisat
 # ---------- 2. per-user outcomes (post window) ----------
 w=om[(om.date>=START)&(om.date<=END)]
 def per_user(df,pfx):
-    g=df.groupby('customer_id').agg(**{f'{pfx}orders':('order_id','size'),f'{pfx}gmv':('gmv','sum'),f'{pfx}margin':('contribution_margin','sum'),f'{pfx}margin_ex_store':('gm_ex_store','sum'),f'{pfx}fee':('delivery_fee','sum')})
+    g=df.groupby('customer_id').agg(**{f'{pfx}orders':('order_id','size'),f'{pfx}gmv':('gmv','sum'),f'{pfx}margin':('cm_cost_sheet','sum'),f'{pfx}margin_ex_store':('gm_ex_store','sum'),f'{pfx}margin_ex_store_refund':('gm_ex_store_refund','sum'),f'{pfx}fee':('delivery_fee','sum')})
     return g
 for df,p in [(w[w.is_night],'n_'),(w[~w.is_night],'d_'),(w,'a_')]:
     u=u.merge(per_user(df,p),on='customer_id',how='left')
@@ -34,6 +36,7 @@ def diff(col,label,binary=False):
 rows=[diff('n_conv','Night conversion (share of users with >=1 night order)'),
       diff('n_orders','Night orders per user (frequency)'),
       diff('n_margin_ex_store','Night margin per user BEFORE shared store cost (Rs)'),
+      diff('n_margin_ex_store_refund','Night margin per user before store cost, net of refunds (Rs)'),
       diff('n_margin','Night margin per user AFTER allocated store cost (Rs)'),
       diff('d_orders','Day orders per user (cannibalisation check)'),
       diff('a_orders','All orders per user'),
